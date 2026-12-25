@@ -1,0 +1,18 @@
+{
+  "pack": "knolo-iam-escalation-replay",
+  "license": "Apache-2.0",
+  "editions": {
+    "edition-a": {
+      "label": "iam-v1",
+      "image": "pack/edition-a/files.v5",
+      "byteSha256": "63818cb367e6898f50f3c6f58db7faaa4f121d452973f7698f8b6fb29a8d5938",
+      "stateRoot": "sha256-eaec397932565fd36a1c45c2ae3f6cfeaf5369517d71e16f6be04778bc8b3b59"
+    },
+    "edition-b": {
+      "label": "iam-v2",
+      "image": "pack/edition-b/files.v5",
+      "byteSha256": "0baf937f8e6c53b4002fbc53d0d3630edb4ffcf8f7b5400fea5f9d09083312d1",
+      "stateRoot": "sha256-35e65ebbfec86b0c59fd4123451ac7eae99d8d9e420b8d5fdfaffdf7a24f266c"
+    }
+  }
+}

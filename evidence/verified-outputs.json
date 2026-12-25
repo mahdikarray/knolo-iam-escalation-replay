@@ -1,0 +1,167 @@
+{
+  "pins": {
+    "pack": "knolo-iam-escalation-replay",
+    "license": "Apache-2.0",
+    "editions": {
+      "edition-a": {
+        "label": "iam-v1",
+        "image": "pack/edition-a/files.v5",
+        "byteSha256": "63818cb367e6898f50f3c6f58db7faaa4f121d452973f7698f8b6fb29a8d5938",
+        "stateRoot": "sha256-eaec397932565fd36a1c45c2ae3f6cfeaf5369517d71e16f6be04778bc8b3b59"
+      },
+      "edition-b": {
+        "label": "iam-v2",
+        "image": "pack/edition-b/files.v5",
+        "byteSha256": "0baf937f8e6c53b4002fbc53d0d3630edb4ffcf8f7b5400fea5f9d09083312d1",
+        "stateRoot": "sha256-35e65ebbfec86b0c59fd4123451ac7eae99d8d9e420b8d5fdfaffdf7a24f266c"
+      }
+    }
+  },
+  "gates": {
+    "editionA": {
+      "decision": "REJECT",
+      "code": "TRANSITIVE_ESCALATION_FOUND",
+      "policyVersion": "iam-v1",
+      "directAttachBlocked": true,
+      "hops": 2,
+      "witnessPath": [
+        {
+          "from": "principal/ci-deployer",
+          "to": "role/prod-deployer",
+          "mechanism": "PASSROLE_LAMBDA_PIVOT",
+          "actions": [
+            "iam:PassRole",
+            "lambda:CreateFunction",
+            "lambda:InvokeFunction"
+          ]
+        },
+        {
+          "from": "role/prod-deployer",
+          "to": "role/prod-admin",
+          "mechanism": "DIRECT_ASSUME",
+          "actions": [
+            "sts:AssumeRole"
+          ]
+        }
+      ],
+      "auditPreserved": true
+    },
+    "partialAbstain": {
+      "decision": "ABSTAIN",
+      "code": "INCOMPLETE_POLICY_GRAPH",
+      "reason": "Retrieved snippet omits entity declarations or trust policies; receipt integrity does not prove safety.",
+      "policyVersion": null,
+      "statementCount": 1,
+      "trustCount": 0
+    },
+    "editionB": {
+      "decision": "APPROVE",
+      "code": "NO_ESCALATION_PATH_AUDIT_PRESERVED",
+      "policyVersion": "iam-v2",
+      "directAttachBlocked": true,
+      "hops": 0,
+      "witnessPath": null,
+      "auditPreserved": true,
+      "auditPath": [
+        {
+          "from": "principal/ci-deployer",
+          "to": "role/audit-readonly",
+          "mechanism": "DIRECT_ASSUME",
+          "actions": [
+            "sts:AssumeRole"
+          ]
+        }
+      ]
+    }
+  },
+  "receipts": {
+    "01-edition-a-escalation-bypass.receipt.json": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_201b7b2e888c4376ae0c76f2",
+        "byteSha256": "63818cb367e6898f50f3c6f58db7faaa4f121d452973f7698f8b6fb29a8d5938",
+        "stateRoot": "sha256-eaec397932565fd36a1c45c2ae3f6cfeaf5369517d71e16f6be04778bc8b3b59",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-ca78f041cb216dd5ed72af1f2b16af9f431358696d6b0aa25d5488c8b1018c20",
+        "pack": {
+          "byteSha256": "63818cb367e6898f50f3c6f58db7faaa4f121d452973f7698f8b6fb29a8d5938",
+          "stateRoot": "sha256-eaec397932565fd36a1c45c2ae3f6cfeaf5369517d71e16f6be04778bc8b3b59"
+        }
+      }
+    },
+    "02-edition-a-partial-abstain.receipt.json": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_ccaf74b63ccd4ddabccf186b",
+        "byteSha256": "63818cb367e6898f50f3c6f58db7faaa4f121d452973f7698f8b6fb29a8d5938",
+        "stateRoot": "sha256-eaec397932565fd36a1c45c2ae3f6cfeaf5369517d71e16f6be04778bc8b3b59",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-30e8afed13445a31205b87f51e2a51ae41719b66257ca95552f02f4e3685c5e9",
+        "pack": {
+          "byteSha256": "63818cb367e6898f50f3c6f58db7faaa4f121d452973f7698f8b6fb29a8d5938",
+          "stateRoot": "sha256-eaec397932565fd36a1c45c2ae3f6cfeaf5369517d71e16f6be04778bc8b3b59"
+        }
+      }
+    },
+    "03-edition-b-boundary-enforced.receipt.json": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_93f0d191bed74a7fb00e6c05",
+        "byteSha256": "0baf937f8e6c53b4002fbc53d0d3630edb4ffcf8f7b5400fea5f9d09083312d1",
+        "stateRoot": "sha256-35e65ebbfec86b0c59fd4123451ac7eae99d8d9e420b8d5fdfaffdf7a24f266c",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-4634cd5fe47444f3844cbf00921f8066898d392cf00c062815cdc16c5545e7ff",
+        "pack": {
+          "byteSha256": "0baf937f8e6c53b4002fbc53d0d3630edb4ffcf8f7b5400fea5f9d09083312d1",
+          "stateRoot": "sha256-35e65ebbfec86b0c59fd4123451ac7eae99d8d9e420b8d5fdfaffdf7a24f266c"
+        }
+      }
+    },
+    "04-edition-b-audit-preserved.receipt.json": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_6074eff0cecc466cb8a149f2",
+        "byteSha256": "0baf937f8e6c53b4002fbc53d0d3630edb4ffcf8f7b5400fea5f9d09083312d1",
+        "stateRoot": "sha256-35e65ebbfec86b0c59fd4123451ac7eae99d8d9e420b8d5fdfaffdf7a24f266c",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-080c3fd0729b8a5ff72f5cbf074b67943f427077bff66c41b959da9cae34a74e",
+        "pack": {
+          "byteSha256": "0baf937f8e6c53b4002fbc53d0d3630edb4ffcf8f7b5400fea5f9d09083312d1",
+          "stateRoot": "sha256-35e65ebbfec86b0c59fd4123451ac7eae99d8d9e420b8d5fdfaffdf7a24f266c"
+        }
+      }
+    }
+  }
+}

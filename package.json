@@ -1,0 +1,23 @@
+{
+  "name": "knolo-iam-escalation-replay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Dual-edition Cloud IAM Transitive Privilege-Escalation Graph Solver & Knolo V5 Knowledge Pack: explicit-deny decoy traps, PassRole+Lambda pivots, permission-boundary proofs, valid-receipt abstention, and live MCP tamper/pin-swap/citation-swap verification.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:pack": "node scripts/build-pack.mjs",
+    "audit:pack": "node scripts/audit-pack.mjs",
+    "solve": "node src/solver.mjs",
+    "test": "node --test test/pack.test.mjs"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.3",
+    "@knolo/cli": "6.2.12",
+    "@knolo/core": "6.2.6",
+    "@knolo/mcp": "0.2.6"
+  }
+}

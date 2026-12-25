@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "license": "Apache-2.0",
+  "overrides": [],
+  "confirmations": [],
+  "images": [
+    {
+      "scope": "files",
+      "sha256": "0baf937f8e6c53b4002fbc53d0d3630edb4ffcf8f7b5400fea5f9d09083312d1",
+      "stateRoot": "sha256-35e65ebbfec86b0c59fd4123451ac7eae99d8d9e420b8d5fdfaffdf7a24f266c",
+      "bytes": 23306,
+      "chunks": 18,
+      "path": "C:\\Users\\Mahdi karray\\.gemini\\antigravity\\scratch\\knolo-iam-escalation-replay\\pack\\edition-b\\files.v5"
+    }
+  ],
+  "findings": []
+}
